@@ -4,16 +4,31 @@ class BankAccount:
         self.balance = balance
         self.records = [] if records is None else records
     
-    def deposit(self, amount):
-        self.balance += amount # add amount to balance
-        self.records.append(("deposit", amount)) # add to records(string)
+    def deposit(self, amount): # only positives
+        try:
+            amount = int(amount)
+            if amount <= 0:
+                print("Amount must be positive")
+                return
+            else:
+                self.balance += amount
+                self.records.append(("deposit", amount))
+                print("Deposited $", amount)
+        except ValueError:
+            print("Invalid amount. Must be an int")
 
     def withdrawl(self, amount):
-        if amount > self.balance:
-            print("Insufficient funds.")
-        else:
-            self.balance -= amount # subtract amount from balance
-            self.records.append(("withdrawl", amount)) # add to records(string)
+        try:
+            amount = int(amount)
+            if amount <= 0:
+                print("Amount must be positive")
+                return
+            else: 
+                self.balance -= amount
+                self.records.append(("withdrawl", amount))
+                print("Withdrew $", amount)
+        except ValueError:
+            print("Invalid amount. Must be an int")
 
     def balance_display(self):
         print(f"Current balance for {self.account_holder}: ${self.balance}")
@@ -39,10 +54,10 @@ if __name__ == "__main__": # always run this code, when file is executed
         """)
 
         if choice == "1":
-            amount = float(input("Enter deposit amount: "))
+            amount = input("Enter deposit amount: ")
             account.deposit(amount)
         elif choice == "2":
-            amount = float(input("Enter withdrawal amount: "))
+            amount = input("Enter withdrawal amount: ") # remove float conversion
             account.withdrawl(amount)
         elif choice == "3":
             account.balance_display()
